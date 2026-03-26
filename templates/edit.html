@@ -1,0 +1,16 @@
+<h1>注文編集</h1>
+
+<form action="/update/{{ order[0] }}" method="post">
+
+<p>商品: {{ order[1] }}</p>
+
+<input type="hidden" name="item" value="{{ order[1] }}">
+
+<label>個数:</label>
+<input type="number" name="quantity" value="{{ order[2] }}">
+
+<button type="submit">更新</button>
+
+</form>
+
+<a href="/orders" class="btn btn-primary">戻る</a>

@@ -1,0 +1,15 @@
+<h1>メニュー編集</h1>
+
+<form action="/update_menu/{{ menu[0] }}" method="post">
+
+<input type="text" name="name" value="{{ menu[1] }}">
+<input type="number" name="price" value="{{ menu[2] }}">
+
+<select name="category">
+    <option value="drink" {% if menu[3]=="drink" %}selected{% endif %}>ドリンク</option>
+    <option value="food" {% if menu[3]=="food" %}selected{% endif %}>フード</option>
+</select>
+
+<button type="submit">更新</button>
+
+</form>

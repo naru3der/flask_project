@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <title>注文履歴</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body style="background-color: #f8f5f0;">
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+        <a class="navbar-brand" href="/">☕️ Cafe App</a>
+
+        <div>
+            <a href="/" class="btn btn-outline-light btn-sm">注文</a>
+            <a href="/orders" class="btn btn-outline-light btn-sm">履歴</a>
+            <a href="/logout" class="btn btn-danger btn-sm">ログアウト</a>
+            <a href="/add_menu" class="btn btn-outline-light btn-sm">メニュー追加</a>
+            <a href="/menus" class="btn btn-outline-light btn-sm">メニュー管理</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container mt-4">
+
+    <div class="card shadow p-4">
+    
+        <h1 class="text-center mb-4">☕️ 注文履歴</h1>
+
+        <h4 class="mb-4 text-success fw-bold">
+            今日の売上: {{ total_sales }} 円
+        </h4>
+
+        <table class="table table-striped text-center align-middle">
+            <thead>
+                <tr>
+                    <th>商品</th>
+                    <th>数量</th>
+                    <th>金額</th>
+                    <th>日時</th>
+                    <th>担当者</th>
+                    <th>操作</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for order in orders %}
+                <tr>
+                    <td>{{ order[1] }}</td>
+                    <td>{{ order[2] }}</td>
+                    <td>{{ order[3] }} 円</td>
+                    <td>{{ order[4] }}</td>
+                    <td>{{ order[5] }}</td>
+                    <td>
+                        <a href="/edit/{{ order[0] }}" class="btn btn-warning btn-sm">編集</a>
+                        {% if session["user"] == "admin" %}
+                        <a href="/delete/{{ order[0] }}" class="btn btn-danger btn-sm">削除</a>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <a href="/" class="btn btn-primary">← 戻る</a>
+
+    </div>
+
+</div>
+
+</body>
+</html>
