@@ -5,6 +5,8 @@ from datetime import datetime
 app = Flask(__name__)
 app.secret_key = "secret_key"
 
+init_db()
+
 menu = {
     "coffee": 400,
     "latte": 500,
@@ -45,17 +47,6 @@ def init_db():
         name TEXT,
         price INTEGER,
         category TEXT
-    )
-    """)
-
-    # ordersテーブル ← ★これ追加
-    cursor.execute("""
-    CREATE TABLE IF NOT EXISTS orders (
-        id INTEGER PRIMARY KEY AUTOINCREMENT,
-        item INTEGER,
-        quantity INTEGER,
-        total INTEGER,
-        created_at TEXT
     )
     """)
 
@@ -325,5 +316,4 @@ def delete_menu(menu_id):
     return redirect("/menus")
 
 if __name__ == "__main__": 
-    init_db()
     app.run(debug=True)
